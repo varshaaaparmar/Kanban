@@ -1,0 +1,164 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body{
+    height: 100%;
+    width: 100%;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+:root{
+    --bg-colour: #0c0c0c;
+    --text-colour: #e4cccc;
+    --button-bg-colour: #1a1a1a;
+
+    /*padding variables*/
+    --padding-xs: 1rem 2rem;
+    --padding-s: 1.5rem 3rem;
+    --padding-m: 2rem 4rem;
+    --padding-l: 3rem 6rem;
+    --padding-xl: 4rem 8rem;
+    --padding-xxl: 5rem 10rem;
+
+/*font-size variables*/
+    --font-size-xs: 1.2rem;
+    --font-size-s: 1.4rem;
+    --font-size-m: 1.6rem;
+    --font-size-l: 1.8rem;
+    --font-size-xl: 2rem;
+
+/*border-radius variables*/
+    --border-radius-xs: 0.2rem;
+    --border-radius-s: 0.4rem;
+    --border-radius-m: 0.6rem;
+    --border-radius-l: 0.8rem;
+    --border-radius-xl: 1rem;
+}
+body{
+    background-color: var(--bg-colour);
+    color: var(--text-colour);
+}
+main{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+nav{
+    display: flex;
+    justify-content: space-between;
+    padding: var(--padding-s);
+    font-size: var(--font-size-m);
+}
+nav .right button{
+    background-color: var(--button-bg-colour);
+    color: var(--text-colour);
+    padding: var(--padding-xs);
+    border-radius: var(--border-radius-s);
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-size: var(--font-size-xs);
+}
+nav .right button:hover{
+    background-color: red;
+}
+section{
+    padding: var(--padding-m);
+    display: flex;
+    gap: 2rem;
+    height: 100%;
+}
+.task-columns{
+    flex-grow: 1;
+    padding: var(--padding-xs);
+    border-radius: var(--border-radius-s);
+    background-color: var(--button-bg-colour);
+}
+.heading{
+    display: flex;
+    justify-content: space-between;
+    padding: var(--padding-xs);
+}
+.task1{
+    background-color: var(--bg-colour);
+    padding: var(--padding-xs);
+    border-radius: var(--border-radius-s);
+    display: flex;
+    flex-direction: column;
+    cursor:grab;
+    margin-bottom: 0.5rem;
+}
+.task-columns.hover-in{
+    border: 2px dashed var(--text-colour);
+}
+.task1 button{
+    background-color: var(--button-bg-colour);
+    color: var(--text-colour);
+    align-self: flex-end;
+    border: none;
+    outline: none;
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-s);
+    cursor: pointer;
+}
+.task1 button:hover{
+    background-color: red;
+}
+.modal.add-new-task{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+.modal .center{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--button-bg-colour);
+    padding: var(--padding-m);
+    border-radius: var(--border-radius-s);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.modal .center input, .modal .center textarea{
+    background-color: var(--bg-colour);
+    color: var(--text-colour);
+    border: none;
+    outline: none;
+    padding: var(--padding-xs);
+    border-radius: var(--border-radius-s);
+}
+.modal .center button{
+    background-color: var(--bg-colour);
+    color: var(--text-colour);
+    border: none;
+    outline: none;
+    padding: var(--padding-xs);
+    border-radius: var(--border-radius-s);
+    cursor: pointer;
+    align-self: center;
+
+}
+.modal .center button:hover{
+    background-color: red;
+}
+.modal .bg{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+.modal.active{
+    display: flex;
+}
+
